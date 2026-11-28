@@ -37,7 +37,7 @@ NOTE::NOTE(const NOTE& other) {
     std::cout << "Вызван конструктор копирования NOTE\n";
 }
 
-ы
+
 NOTE::~NOTE() {
     std::cout << "Вызван деструктор NOTE\n";
 }
