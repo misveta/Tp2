@@ -87,9 +87,19 @@ int main() {
 
                 NOTE note;
                 cin >> note;
-                list.add(note);
+                int position;
+
+                cout << "\nСейчас в списке " << list.getCount() << " записей.\n";
+                cout << "Введите позицию, на которую хотите вставить запись (от 1 до "
+                    << list.getCount() + 1 << "): ";
+
+                cin >> position;
+
+                list.insertAt(position - 1, note);
 
                 cout << "Запись успешно добавлена.\n";
+                list.printAll();
+
                 break;
             }
 

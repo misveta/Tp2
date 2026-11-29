@@ -15,7 +15,7 @@ public:
     ~NoteList();
 
 
-    void add(const NOTE& note);
+    void insertAt(int position, const NOTE& note);
     void editAt(int position, const NOTE& note);
     void removeAt(int position);
 

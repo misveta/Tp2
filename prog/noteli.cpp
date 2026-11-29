@@ -60,10 +60,20 @@ void NoteList::ensureCapacity() {
         capacity = newCapacity;
     }
 }
-
-void NoteList::add(const NOTE& note) {
+void NoteList::insertAt(int position, const NOTE& note) {
+    if (position < 0 || position > count) {
+        throw std::out_of_range("Неверная позиция для вставки");
+    }
     ensureCapacity();
-    records[count++] = new NOTE(note);
+
+    NOTE* newNote = new NOTE(note);
+
+    for (int i = count; i > position; i--) {
+        records[i] = records[i - 1];
+    }
+
+    records[position] = newNote;
+    count++;
 }
 
 void NoteList::editAt(int position, const NOTE& note) {
